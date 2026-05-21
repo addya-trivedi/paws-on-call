@@ -2,22 +2,108 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Theme: Warm yellow · Dusty orange · Cream (see brand mockup) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  --cream: #faf4e8;
+  --warm-yellow: #f6e4b2;
+  --dusty-orange: #d97950;
+  --dusty-orange-deep: #c96843;
+  --brown-dark: #3d3228;
+  --brown-muted: #7d6b59;
+  --border: #e5d9c8;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: var(--cream);
+  --surface: #fffcf7;
+  --text: var(--brown-dark);
+  --muted: var(--brown-muted);
+  --accent: var(--dusty-orange);
+  --accent-strong: var(--dusty-orange);
+  --accent-deep: var(--dusty-orange-deep);
+  --accent-soft: var(--warm-yellow);
+  --danger: #a32020;
+  --ring: rgba(217, 121, 80, 0.35);
 }
 
 body {
-  color: var(--foreground);
+  color: var(--text);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer components {
+  .form-control {
+    @apply w-full rounded-xl border border-[color:var(--border)] bg-[color:var(--surface)] px-3.5 py-2.5 text-sm text-[color:var(--text)] shadow-sm transition-[border-color,box-shadow];
+    @apply placeholder:opacity-60;
+    @apply focus:border-[color:var(--accent)] focus:outline-none focus:ring-[3px];
+    --tw-ring-color: var(--ring);
+  }
+
+  .form-label {
+    @apply block text-sm font-semibold text-[color:var(--text)];
+  }
+
+  .form-hint {
+    @apply text-xs leading-relaxed text-[color:var(--muted)];
+  }
+
+  .form-error {
+    @apply text-sm text-[color:var(--danger)];
+  }
+
+  .form-field {
+    @apply space-y-1.5;
+  }
+
+  .form-section {
+    @apply space-y-3 rounded-xl border border-[color:var(--border)] bg-[color:var(--surface)] p-4 shadow-sm;
+  }
+
+  .form-section-title {
+    @apply text-sm font-semibold text-[color:var(--text)];
+  }
+
+  .form-choice {
+    @apply flex cursor-pointer items-start gap-3 rounded-xl border border-[color:var(--border)] bg-[color:var(--surface)] p-3 text-sm shadow-sm transition-[border-color,box-shadow,background-color];
+  }
+
+  .form-choice:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  }
+
+  .form-choice:has(input:checked) {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+    background-color: color-mix(in srgb, var(--accent) 10%, var(--surface));
+    box-shadow: 0 0 0 3px var(--ring);
+  }
+
+  .form-choice input {
+    @apply mt-0.5 h-4 w-4 shrink-0 accent-[color:var(--accent-deep)];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl bg-[color:var(--accent)] px-5 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-[color:var(--accent-deep)] active:brightness-95 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-xl border-2 border-[color:var(--accent)] bg-transparent px-5 py-3 text-sm font-semibold text-[color:var(--accent)] shadow-sm transition hover:bg-[color:var(--accent-soft)] active:brightness-95;
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center rounded-xl bg-[color:var(--accent)] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[color:var(--accent-deep)] active:brightness-95;
+  }
+
+  .card {
+    @apply rounded-2xl border border-[color:var(--border)] bg-[color:var(--surface)] p-6 shadow-md;
+  }
+
+  .hero-panel {
+    @apply rounded-2xl border border-[color:var(--border)] bg-[color:var(--surface)] p-6 shadow-sm sm:p-8;
+    background-image: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--warm-yellow) 35%, var(--surface)) 0%,
+      var(--surface) 55%,
+      color-mix(in srgb, var(--cream) 80%, white) 100%
+    );
+  }
 }
 
 @layer utilities {

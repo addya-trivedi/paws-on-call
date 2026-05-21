@@ -10,7 +10,10 @@ const config: Config = {
     extend: {
       colors: {
         background: "var(--background)",
-        foreground: "var(--foreground)",
+        foreground: "var(--text)",
+        cream: "var(--cream)",
+        "warm-yellow": "var(--warm-yellow)",
+        "dusty-orange": "var(--accent)",
       },
     },
   },
